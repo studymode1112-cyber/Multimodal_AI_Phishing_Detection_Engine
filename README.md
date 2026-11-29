@@ -190,13 +190,6 @@ This project is developed for educational and research purposes. Machine Learnin
 
 ---
 
-## 👨‍💻 Author
-
-**Shivam Kumar**
-
-B.Tech – Artificial Intelligence & Machine Learning
-
----
 
 <div align="center">
 
