@@ -118,7 +118,8 @@ Multimodal-AI-for-Phishing-Detection/
 │
 ├── data/
 │   ├── raw/
-│   └── processed/
+|         ├── legitmate/
+|         ├── phising/
 │
 ├── notebooks/
 │
@@ -126,7 +127,6 @@ Multimodal-AI-for-Phishing-Detection/
 │
 ├── reports/
 │
-├── tests/
 │
 └── README.md
 ```
