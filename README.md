@@ -64,8 +64,8 @@ The project provides an interactive Streamlit application to make phishing detec
 ### 3. Email-Based Phishing Detection
 
 - **Algorithm:** Linear Support Vector Classifier (LinearSVC)
-- **Input:** Email and message content
-- **Feature Extraction:** TF-IDF Vectorization
+- **Input:** Email and message content.
+- **Feature Extraction:** TF-IDF Vectorization.
 - **Approach:** Text preprocessing and Machine Learning classification.
 
 ---
