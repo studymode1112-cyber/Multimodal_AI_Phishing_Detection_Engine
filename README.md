@@ -46,8 +46,8 @@ The project provides an interactive Streamlit application to make phishing detec
 
 <text> </text>
 
-- **Algorithm:** Random Forest Classifier
-- **Input:** Website screenshots
+- **Algorithm:** Random Forest Classifier.
+- **Input:** Website screenshots.
 - **Feature Extraction:** Pixel values, color histograms, image statistics, and shape features.
 - **Approach:** Image preprocessing, feature extraction, and classification.
 - **Initial Accuracy:** Approximately 78%.
