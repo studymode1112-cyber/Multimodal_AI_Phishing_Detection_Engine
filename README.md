@@ -74,7 +74,7 @@ The project provides an interactive Streamlit application to make phishing detec
 
 | Model | Accuracy |
 |---|---:|
-| Image – Random Forest | 78% (Initial Baseline) |
+| Image – Random Forest | 73%|
 | URL – Random Forest | 90.40% |
 | Email – LinearSVC | To be updated |
 
