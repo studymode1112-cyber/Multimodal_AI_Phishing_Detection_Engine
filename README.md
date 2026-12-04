@@ -1,198 +1,74 @@
-# 🛡️ Multimodal AI for Phishing Detection
+# Multimodal Phishing Detection Engine (ScamShield)
 
-<div align="center">
+A multimodal phishing detection web application with three independent Machine Learning detectors:
 
-**An AI-powered cybersecurity system to detect phishing websites, malicious URLs, and fraudulent emails using Machine Learning.**
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Scikit-learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Pillow](https://img.shields.io/badge/Pillow-Image%20Processing-yellow?style=for-the-badge&logo=python&logoColor=white)
-
-</div>
+- **Email Detection** (`models/email.joblib`) — Policy-grounded email/sender auditing + Random Forest classification (`src/email_analyzer.py`).
+- **URL Detection** (`models/msg_phish_model.joblib`) — TF-IDF URL classification + lexical/obfuscation risk signals (`src/feature_extractor.py`, `src/inference.py`).
+- **Screenshot Detection** (`models/scamshield_model.pkl`) — 1,087-feature visual layout analysis (`src/screenshot_analyzer.py`).
 
 ---
 
-## 📌 Overview
-
-Phishing attacks use fake websites, malicious links, and fraudulent emails to steal sensitive information.
-
-**Multimodal AI for Phishing Detection** is a Machine Learning-based project that identifies potential phishing threats through three independent detection models:
-
-- 🖼️ Image-Based Phishing Detection
-- 🔗 URL-Based Phishing Detection
-- 📧 Email-Based Phishing Detection
-
-The project provides an interactive Streamlit application to make phishing detection simple and accessible.
-
----
-
-## 🚀 Key Features
-
-- **Image Detection:** Analyzes website screenshots to identify phishing websites.
-- **URL Detection:** Examines URL structure and characteristics to detect malicious links.
-- **Email Detection:** Uses NLP to classify suspicious emails and messages.
-- **Instant Prediction:** Generates phishing or legitimate classifications.
-- **Confidence Scores:** Displays prediction probabilities where supported.
-- **Interactive Interface:** Provides an easy-to-use Streamlit web application.
-
----
-
-## 🧠 Detection Models
-
-### 1. Image-Based Phishing Detection
-
-<text> </text>
-
-- **Algorithm:** Random Forest Classifier.
-- **Input:** Website screenshots.
-- **Feature Extraction:** Pixel values, color histograms, image statistics, and shape features.
-- **Approach:** Image preprocessing, feature extraction, and classification.
-- **Initial Accuracy:** Approximately 78%.
-
-### 2. URL-Based Phishing Detection
-
-- **Algorithm:** Random Forest Classifier
-- **Input:** Website URLs
-- **Feature Extraction:** 24 lexical and structural URL features.
-- **Approach:** Dataset cleaning, feature analysis, model training, and evaluation.
-- **Model Comparison:** 14 Machine Learning classifiers evaluated.
-- **Random Forest Accuracy:** 90.40%.
-
-### 3. Email-Based Phishing Detection
-
-- **Algorithm:** Linear Support Vector Classifier (LinearSVC)
-- **Input:** Email and message content.
-- **Feature Extraction:** TF-IDF Vectorization.
-- **Approach:** Text preprocessing and Machine Learning classification.
-
----
-
-## 📊 Model Performance
-
-| Model | Accuracy |
-|---|---:|
-| Image – Random Forest | 73%|
-| URL – Random Forest | 90.40% |
-| Email – LinearSVC | To be updated |
-
-*Accuracy values represent individual model evaluations, not combined system accuracy.*
-
----
-
-## 🛠️ Technologies Used
-
-| Category | Technologies |
-|---|---|
-| Programming | Python |
-| Machine Learning | Scikit-learn |
-| Algorithms | Random Forest, LinearSVC, Decision Tree |
-| Boosting Models | LightGBM, XGBoost |
-| Data Processing | Pandas, NumPy |
-| NLP | TF-IDF |
-| Image Processing | Pillow (PIL) |
-| Visualization | Matplotlib, Seaborn |
-| Web Application | Streamlit |
-
----
-
-## 🖥️ Application Preview
-
-*Screenshots of the Streamlit application and prediction results will be added here.*
-
-<!-- Add your actual application screenshots here -->
-
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
-Multimodal-AI-for-Phishing-Detection/
-│
-├── app.py
-├── requirements.txt
-│
+Multimodal_AI_Phishing_Detection_Engine/
+├── api/
+│   └── index.py               # Vercel FastAPI serverless entrypoint
+├── backend/                   # Local Express MVC backend (spawns src/ml_worker.py)
+├── frontend/                  # React + Vite frontend
 ├── models/
-│
-├── data/
-│   ├── raw/
-|         ├── legitmate/
-|         ├── phising/
-│
-├── notebooks/
-│
+│   ├── email.joblib
+│   ├── msg_phish_model.joblib
+│   └── scamshield_model.pkl
+├── notebook/
+│   └── ScamShield_Image_Phishing_ML.ipynb
 ├── src/
-│
-├── reports/
-│
-│
-└── README.md
+│   ├── data_pipeline.py
+│   ├── email_analyzer.py
+│   ├── feature_extractor.py
+│   ├── inference.py
+│   ├── ml_worker.py
+│   └── screenshot_analyzer.py
+├── .python-version
+├── .vercelignore
+├── package.json
+├── requirements.txt
+└── vercel.json
 ```
-
-*Actual folder and file names may vary according to the repository implementation.*
 
 ---
 
-## ⚙️ Installation & Usage
+## Deploying on Vercel
 
-### 1. Clone the Repository
-
-```bash
-git clone YOUR_REPOSITORY_URL
-cd YOUR_PROJECT_FOLDER
-```
-
-### 2. Create a Virtual Environment
-
-```bash
-python -m venv .venv
-```
-
-### 3. Activate the Environment
-
-**Windows:**
-
-```bash
-.venv\Scripts\activate
-```
-
-### 4. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 5. Run the Application
-
-```bash
-streamlit run app.py
-```
-
-Open the local URL displayed in the terminal to access the application.
+1. Push this repository to GitHub.
+2. Import the repository into Vercel (keep the **Root Directory** as `.`).
+3. *(Optional)* Add `MONGO_URI` in Vercel Project Environment Variables if you want persistent scan history in MongoDB Atlas (otherwise scan history uses ephemeral `/tmp` storage without blocking predictions).
+4. Deploy — `vercel.json` builds `frontend/` with Vite into `frontend/dist` and routes `/api/*` requests to `api/index.py`.
 
 ---
 
-## 🔮 Future Improvements
+## Running Locally
 
-- Improve image detection using advanced image classification techniques.
-- Train models on larger and more diverse phishing datasets.
-- Integrate all three detection models into a unified risk assessment system.
-- Add Explainable AI (XAI) for better prediction insights.
-- Develop a browser extension for real-time phishing detection.
+### Option 1: Express + Python Worker + React UI
+
+```bash
+python -m pip install -r requirements.txt
+npm run install:node
+npm run build
+npm start
+```
+
+### Option 2: FastAPI + Vite Dev Server
+
+```bash
+python -m pip install -r requirements.txt
+uvicorn api.index:app --host 127.0.0.1 --port 5050
+npm --prefix frontend install
+npm --prefix frontend run dev
+```
 
 ---
 
-## ⚠️ Disclaimer
+## Disclaimer
 
-This project is developed for educational and research purposes. Machine Learning predictions are estimates and do not guarantee that a website, URL, or email is safe or malicious.
-
----
-
-
-<div align="center">
-
-**🛡️ Making Digital Interactions Safer Through AI & Machine Learning.**
-
-</div>
+This project is developed for educational and research purposes. Machine learning predictions are estimates and do not guarantee that a website, URL, or email is safe or malicious.

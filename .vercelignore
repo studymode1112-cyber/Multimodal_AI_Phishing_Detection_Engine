@@ -1,0 +1,6 @@
+backend/
+notebook/
+.venv/
+venv/
+__pycache__/
+*.log
