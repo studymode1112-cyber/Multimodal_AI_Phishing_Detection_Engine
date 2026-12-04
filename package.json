@@ -1,0 +1,14 @@
+{
+  "name": "scamshield-mern-deploy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ScamShield MERN Stack MVC Deployment Bundle (Email + URL + Screenshot)",
+  "scripts": {
+    "install:node": "npm --prefix backend install && npm --prefix frontend install",
+    "install:py": "python -m pip install -r requirements.txt",
+    "build": "npm --prefix frontend run build",
+    "start": "node backend/src/server.js",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev"
+  }
+}
