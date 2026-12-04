@@ -1,0 +1,19 @@
+# Dependencies & virtual environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment & local runtime data
+.env
+backend/.env
+backend/data/
+
+# Build output
+frontend/dist/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
