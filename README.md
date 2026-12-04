@@ -1,198 +1,45 @@
-# 🛡️ Multimodal AI for Phishing Detection
+# ScamShield MERN Deployment Bundle
 
-<div align="center">
+Clean, GitHub-ready deployment folder containing only the files required to build and run the MERN Stack (MongoDB + Express MVC + React Vite + Node/Python ML Worker) application.
 
-**An AI-powered cybersecurity system to detect phishing websites, malicious URLs, and fraudulent emails using Machine Learning.**
+## Structure
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Scikit-learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Pillow](https://img.shields.io/badge/Pillow-Image%20Processing-yellow?style=for-the-badge&logo=python&logoColor=white)
+- `backend/` - Express MVC API (`config/`, `models/`, `services/`, `controllers/`, `routes/`, `.env.example`)
+- `frontend/` - React Vite UI (`index.html`, `vite.config.js`, `src/`)
+- `src/` - Independent ML feature extractors & JSON worker (`email_analyzer.py`, `ml_worker.py`, `screenshot_analyzer.py`, `inference.py`, `feature_extractor.py`, `data_pipeline.py`)
+- `models/msg_phish_model.joblib` - URL phishing classifier (sole URL model)
+- `models.00/email.joblib` - Email phishing model (paired with 18 Gmail/Workspace policy & metadata rules)
+- `models.00/scamshield_model.pkl` - Screenshot visual phishing classifier (1,087 features)
+- `requirements.txt` - Minimal Python ML runtime dependencies
+- `package.json` & `Procfile` - Root install, frontend build, and Node start commands
 
-</div>
+## Push to GitHub
 
----
-
-## 📌 Overview
-
-Phishing attacks use fake websites, malicious links, and fraudulent emails to steal sensitive information.
-
-**Multimodal AI for Phishing Detection** is a Machine Learning-based project that identifies potential phishing threats through three independent detection models:
-
-- 🖼️ Image-Based Phishing Detection
-- 🔗 URL-Based Phishing Detection
-- 📧 Email-Based Phishing Detection
-
-The project provides an interactive Streamlit application to make phishing detection simple and accessible.
-
----
-
-## 🚀 Key Features
-
-- **Image Detection:** Analyzes website screenshots to identify phishing websites.
-- **URL Detection:** Examines URL structure and characteristics to detect malicious links.
-- **Email Detection:** Uses NLP to classify suspicious emails and messages.
-- **Instant Prediction:** Generates phishing or legitimate classifications.
-- **Confidence Scores:** Displays prediction probabilities where supported.
-- **Interactive Interface:** Provides an easy-to-use Streamlit web application.
-
----
-
-## 🧠 Detection Models
-
-### 1. Image-Based Phishing Detection
-
-<text> </text>
-
-- **Algorithm:** Random Forest Classifier.
-- **Input:** Website screenshots.
-- **Feature Extraction:** Pixel values, color histograms, image statistics, and shape features.
-- **Approach:** Image preprocessing, feature extraction, and classification.
-- **Initial Accuracy:** Approximately 78%.
-
-### 2. URL-Based Phishing Detection
-
-- **Algorithm:** Random Forest Classifier
-- **Input:** Website URLs
-- **Feature Extraction:** 24 lexical and structural URL features.
-- **Approach:** Dataset cleaning, feature analysis, model training, and evaluation.
-- **Model Comparison:** 14 Machine Learning classifiers evaluated.
-- **Random Forest Accuracy:** 90.40%.
-
-### 3. Email-Based Phishing Detection
-
-- **Algorithm:** Linear Support Vector Classifier (LinearSVC)
-- **Input:** Email and message content.
-- **Feature Extraction:** TF-IDF Vectorization.
-- **Approach:** Text preprocessing and Machine Learning classification.
-
----
-
-## 📊 Model Performance
-
-| Model | Accuracy |
-|---|---:|
-| Image – Random Forest | 73%|
-| URL – Random Forest | 90.40% |
-| Email – LinearSVC | To be updated |
-
-*Accuracy values represent individual model evaluations, not combined system accuracy.*
-
----
-
-## 🛠️ Technologies Used
-
-| Category | Technologies |
-|---|---|
-| Programming | Python |
-| Machine Learning | Scikit-learn |
-| Algorithms | Random Forest, LinearSVC, Decision Tree |
-| Boosting Models | LightGBM, XGBoost |
-| Data Processing | Pandas, NumPy |
-| NLP | TF-IDF |
-| Image Processing | Pillow (PIL) |
-| Visualization | Matplotlib, Seaborn |
-| Web Application | Streamlit |
-
----
-
-## 🖥️ Application Preview
-
-*Screenshots of the Streamlit application and prediction results will be added here.*
-
-<!-- Add your actual application screenshots here -->
-
----
-
-## 📁 Project Structure
-
-```text
-Multimodal-AI-for-Phishing-Detection/
-│
-├── app.py
-├── requirements.txt
-│
-├── models/
-│
-├── data/
-│   ├── raw/
-|         ├── legitmate/
-|         ├── phising/
-│
-├── notebooks/
-│
-├── src/
-│
-├── reports/
-│
-│
-└── README.md
-```
-
-*Actual folder and file names may vary according to the repository implementation.*
-
----
-
-## ⚙️ Installation & Usage
-
-### 1. Clone the Repository
+From inside this folder:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd YOUR_PROJECT_FOLDER
+git init
+git add .
+git commit -m "Deploy ScamShield MERN MVC app"
+git branch -M main
+git remote add origin <your-github-repo-url>
+git push -u origin main
 ```
 
-### 2. Create a Virtual Environment
+## Run Locally or on Cloud Hosts
 
 ```bash
-python -m venv .venv
-```
-
-### 3. Activate the Environment
-
-**Windows:**
-
-```bash
-.venv\Scripts\activate
-```
-
-### 4. Install Dependencies
-
-```bash
+# 1. Install Python + Node dependencies
 pip install -r requirements.txt
+npm --prefix backend install
+npm --prefix frontend install
+
+# 2. Configure backend env (optional if running with default local JSON fallback)
+cp backend/.env.example backend/.env
+
+# 3. Build React frontend & start Express MVC server (serves API + built UI on one port)
+npm run build
+npm start
 ```
 
-### 5. Run the Application
-
-```bash
-streamlit run app.py
-```
-
-Open the local URL displayed in the terminal to access the application.
-
----
-
-## 🔮 Future Improvements
-
-- Improve image detection using advanced image classification techniques.
-- Train models on larger and more diverse phishing datasets.
-- Integrate all three detection models into a unified risk assessment system.
-- Add Explainable AI (XAI) for better prediction insights.
-- Develop a browser extension for real-time phishing detection.
-
----
-
-## ⚠️ Disclaimer
-
-This project is developed for educational and research purposes. Machine Learning predictions are estimates and do not guarantee that a website, URL, or email is safe or malicious.
-
----
-
-
-<div align="center">
-
-**🛡️ Making Digital Interactions Safer Through AI & Machine Learning.**
-
-</div>
+On Windows you can also double-click `run_deploy.bat`.
