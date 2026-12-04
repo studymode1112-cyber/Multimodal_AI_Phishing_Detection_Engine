@@ -5,6 +5,9 @@ venv/
 __pycache__/
 *.py[cod]
 
+# Vercel local state
+.vercel
+
 # Environment & local runtime data
 .env
 backend/.env
