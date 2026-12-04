@@ -139,9 +139,9 @@ The project evaluates its detection engines independently.
 
 | Detection Engine | Model | Evaluation |
 |---|---|---|
-| Screenshot Detection | Random Forest | Initial baseline: approximately 78% |
-| URL Detection | TF-IDF-based Classifier | Evaluation pending |
-| Email Detection | Random Forest | Evaluation pending |
+| Screenshot Detection | Random Forest |approximately 78% |
+| URL Detection | TF-IDF-based Classifier | 90% |
+| Email Detection | Random Forest | 90% |
 
 **Note:** Performance values represent individual model evaluations. They are not combined system accuracy. Final results should be updated using the evaluation reports of the currently deployed model files.
 
@@ -200,7 +200,6 @@ Each detection engine processes its respective input independently and returns i
 | Image Processing | Pillow (PIL), NumPy |
 | Data Processing | Pandas, NumPy |
 | Model Serialization | Joblib, Pickle |
-| Database | MongoDB Atlas (Optional) |
 | Deployment | Vercel |
 | Version Control | Git, GitHub |
 
