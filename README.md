@@ -1,5 +1,7 @@
 # Multimodal Phishing Detection Engine (ScamShield)
 
+**Live Demo:** https://scamshield-phishing-detector.vercel.app/
+
 A multimodal phishing detection web application with three independent Machine Learning detectors:
 
 - **Email Detection** (`models/email.joblib`) — Policy-grounded email/sender auditing + Random Forest classification (`src/email_analyzer.py`).
