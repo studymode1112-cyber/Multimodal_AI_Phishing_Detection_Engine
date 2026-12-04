@@ -1,6 +1,60 @@
 import React, { useState } from "react";
 import { checkScreenshot } from "../services/apiClient.js";
 
+const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
+const SERVERLESS_SAFE_BYTES = 3.5 * 1024 * 1024;
+
+function compressImageIfNeeded(file) {
+  if (file.size <= SERVERLESS_SAFE_BYTES) {
+    return Promise.resolve(file);
+  }
+
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const objectUrl = URL.createObjectURL(file);
+
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      const maxDim = 1600;
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(2, Math.round(img.width * scale));
+      canvas.height = Math.max(2, Math.round(img.height * scale));
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        reject(new Error("Could not prepare image for upload."));
+        return;
+      }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      const exportAtQuality = (quality) =>
+        new Promise((res) => canvas.toBlob(res, "image/jpeg", quality));
+
+      exportAtQuality(0.88)
+        .then((blob) => {
+          if (blob && blob.size <= SERVERLESS_SAFE_BYTES) return blob;
+          return exportAtQuality(0.72);
+        })
+        .then((blob) => {
+          if (!blob || blob.size > 4.2 * 1024 * 1024) {
+            reject(new Error("Image is still too large after compression. Please use a smaller screenshot (< 4 MB)."));
+            return;
+          }
+          const baseName = file.name.replace(/\.[^.]+$/, "") || "screenshot";
+          resolve(new File([blob], `${baseName}.jpg`, { type: "image/jpeg" }));
+        })
+        .catch(() => reject(new Error("Failed to process screenshot image.")));
+    };
+
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error("Please select a valid PNG, JPG, WEBP, or BMP image."));
+    };
+
+    img.src = objectUrl;
+  });
+}
+
 export default function ScreenshotDetector() {
   const [file, setFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState("");
@@ -8,7 +62,7 @@ export default function ScreenshotDetector() {
   const [error, setError] = useState("");
   const [result, setResult] = useState(null);
 
-  function handleFileChange(event) {
+  async function handleFileChange(event) {
     setError("");
     setResult(null);
     const chosen = event.target.files?.[0];
@@ -17,14 +71,21 @@ export default function ScreenshotDetector() {
       setPreviewUrl("");
       return;
     }
-    if (chosen.size > 15 * 1024 * 1024) {
+    if (chosen.size > MAX_UPLOAD_BYTES) {
       setError("Please select an image smaller than 15 MB.");
       return;
     }
-    setFile(chosen);
-    const reader = new FileReader();
-    reader.onload = () => setPreviewUrl(String(reader.result || ""));
-    reader.readAsDataURL(chosen);
+    try {
+      const prepared = await compressImageIfNeeded(chosen);
+      setFile(prepared);
+      const reader = new FileReader();
+      reader.onload = () => setPreviewUrl(String(reader.result || ""));
+      reader.readAsDataURL(prepared);
+    } catch (err) {
+      setFile(null);
+      setPreviewUrl("");
+      setError(err.message);
+    }
   }
 
   async function handleSubmit(event) {
